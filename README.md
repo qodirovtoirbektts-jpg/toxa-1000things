@@ -1,14 +1,50 @@
-# 1000things.at (Toxa) — Austria Urban Culture & Hidden Gems UI
+# 1000things.at (Toxa) — Avstriya Shahar Madaniyati & Maxfiy Go'shalar Jurnali
 
-An Austrian lifestyle discovery magazine and urban guide UI for **1000things.at**, showcasing the best secret cafes, alpine hikes, historic wine taverns, and vibrant neighborhoods in Vienna, Salzburg, and Graz.
+1000things.at — Avstriyaning Vena, Zalsburg, Graz va Insbruk shaharlaridagi maxfiy qahvaxonalar, tom ustidagi barlar, alp tog' yo'laklari va madaniy kashfiyotlarni yorituvchi mashhur turmush tarzi jurnalining veb-interfeysi (UI).
 
-## ✨ Features
-- **Austrian Editorial Aesthetic**: Deep alpine pine (`#0f382c`), warm ochre, and Fraunces serif typography.
-- **Interactive Daily Adventure Roulette**: Switch moods (Cozy Coffee, Alpine Ridge Hike, Speakeasy Bar, Underground Art) for instant curated itineraries.
-- **Live City Weather & Tip Ticker**: Real-time ticker featuring Austrian cities and today's top editorial secret.
-- **Local Storage Bookmarking System**: Save favorite guides with live badge counter and bookmark management modal.
-- **Vienna District Explorer & Seasonal Guides**: Neubau, Leopoldstadt, and Innere Stadt neighborhood spotlights.
+---
 
-## 🚀 Live Demo & Repository
-- **GitHub Repository**: [https://github.com/qodirovtoirbektts-jpg/toxa-1000things](https://github.com/qodirovtoirbektts-jpg/toxa-1000things)
-- **Author**: Toxa (qodirovtoirbektts-jpg)
+## 📸 Veb-Sahifa Ko'rinishi (Skrinshot)
+
+![1000things Veb-Sahifa Skrinshoti](./preview.png)
+
+---
+
+## 🌟 Asosiy Imkoniyatlar va Funksiyalar
+
+1. **Avstriya Tahririyat Estetikasi**:
+   - Alp tog' qarag'ayi to'q yashili (`#0f382c`), quyoshli oxra-oltin (`#d49a37`) va qaymoq fon.
+   - `Fraunces` nafis serif shrifti va tahririyat maqolalari andozasi.
+
+2. **Jonli Shahar Ob-havosi & Kun Maslahati (Ticker Bar)**:
+   - Vena, Zalsburg va Graz harorati hamda bugungi kunning eng maxfiy hovli qahvaxonasi tavsiyasi.
+
+3. **Interaktiv "Bugun nima qilaylik?" Sarguzasht Ruletkasi (Discovery Roulette)**:
+   - Kayfiyatni tanlash (Shinam qahvaxona, Alp tog' sayri, Maxfiy spikizi bar, Yashirin san'at) -> Vena muharrirlari tomonidan tavsiya etilgan aniq manzil va ta'rif chiqishi.
+
+4. **Xatcho'plar Tizimi (LocalStorage Bookmarking)**:
+   - Istalgan maqolani 🔖 bitta klikda shaxsiy arxivingizga saqlash va modal darchada boshqarish.
+
+5. **Vena Tumanlari Bo'yicha Sayohat (District Explorer)**:
+   - Neubau (07), Leopoldstadt (02) va Innere Stadt (01) tumanlarining o'ziga xos atmosferasi.
+
+---
+
+## 🛠 Texnologiyalar Steki
+
+- **HTML5**: Gazeta va jurnal uslubidagi semantik belgilar.
+- **CSS3 (Vanilla)**: Tahririyat gridi, gorizontal skroll tasmalar, nafis shriftlar.
+- **JavaScript (ES6+)**: Kashfiyot ruletkasi algoritmi, xatcho'plarni brauzer xotirasida (localStorage) saqlash.
+- **Shriftlar**: Google Fonts (Fraunces, Plus Jakarta Sans).
+
+---
+
+## 🔗 Havolalar
+
+- **GitHub Repositoriyasi**: [https://github.com/qodirovtoirbektts-jpg/toxa-1000things](https://github.com/qodirovtoirbektts-jpg/toxa-1000things)
+- **Jonli Veb-Sahifa (Live Demo)**: [https://qodirovtoirbektts-jpg.github.io/toxa-1000things/](https://qodirovtoirbektts-jpg.github.io/toxa-1000things/)
+
+---
+
+### 👨‍💻 Muallif
+**Toxa (qodirovtoirbektts-jpg)**
