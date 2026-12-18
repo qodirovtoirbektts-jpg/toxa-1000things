@@ -1,50 +1,45 @@
-# 1000things.at (Toxa) — Avstriya Shahar Madaniyati & Maxfiy Go'shalar Jurnali
+# MINGJOY (Toxa)
 
-1000things.at — Avstriyaning Vena, Zalsburg, Graz va Insbruk shaharlaridagi maxfiy qahvaxonalar, tom ustidagi barlar, alp tog' yo'laklari va madaniy kashfiyotlarni yorituvchi mashhur turmush tarzi jurnalining veb-interfeysi (UI).
+Oʻzbekiston boʻylab qayerga borish, nima yeyish va nimani koʻrish haqidagi onlayn nashr uchun sayt.
 
----
+MINGJOY — oʻylab topilgan nashr, sayt portfolio uchun UI namunasi. Joylar (Chorsu, Registon, Chimyon va boshqalar) haqiqiy, muallif ismlari esa namuna sifatida yozilgan.
 
-## 📸 Veb-Sahifa Ko'rinishi (Skrinshot)
+Sayt: https://qodirovtoirbektts-jpg.github.io/toxa-1000things/
 
-![1000things Veb-Sahifa Skrinshoti](./preview.png)
+![Sayt koʻrinishi](./preview.png)
 
----
+## Saytda nimalar bor
 
-## 🌟 Asosiy Imkoniyatlar va Funksiyalar
+- Bosh maqola va yon tomonda qisqa maqolalar roʻyxati.
+- «Bugun nima qilay?» — kayfiyatga qarab joy taklif qiladi, «Boshqasini koʻrsat» tugmasi bor.
+- Qoʻllanmalar — mavzu (ovqat, tabiat, tarix) va shahar boʻyicha saralanadi.
+- Maqolalarni saqlash. Saqlanganlar alohida oynada koʻrinadi va brauzerda saqlanib qoladi.
+- Toshkentdan Samarqand, Buxoro va Xivaga qanday borish haqida qisqa maʼlumot.
+- Haftalik xatga obuna (elektron pochta tekshiriladi).
 
-1. **Avstriya Tahririyat Estetikasi**:
-   - Alp tog' qarag'ayi to'q yashili (`#0f382c`), quyoshli oxra-oltin (`#d49a37`) va qaymoq fon.
-   - `Fraunces` nafis serif shrifti va tahririyat maqolalari andozasi.
+## Ishga tushirish
 
-2. **Jonli Shahar Ob-havosi & Kun Maslahati (Ticker Bar)**:
-   - Vena, Zalsburg va Graz harorati hamda bugungi kunning eng maxfiy hovli qahvaxonasi tavsiyasi.
+`index.html` faylini brauzerda oching, hech narsa oʻrnatish shart emas.
 
-3. **Interaktiv "Bugun nima qilaylik?" Sarguzasht Ruletkasi (Discovery Roulette)**:
-   - Kayfiyatni tanlash (Shinam qahvaxona, Alp tog' sayri, Maxfiy spikizi bar, Yashirin san'at) -> Vena muharrirlari tomonidan tavsiya etilgan aniq manzil va ta'rif chiqishi.
+## Texnologiyalar
 
-4. **Xatcho'plar Tizimi (LocalStorage Bookmarking)**:
-   - Istalgan maqolani 🔖 bitta klikda shaxsiy arxivingizga saqlash va modal darchada boshqarish.
+HTML, CSS va oddiy JavaScript. Shriftlar — Fraunces va Inter, ikonkalar — Font Awesome.
 
-5. **Vena Tumanlari Bo'yicha Sayohat (District Explorer)**:
-   - Neubau (07), Leopoldstadt (02) va Innere Stadt (01) tumanlarining o'ziga xos atmosferasi.
+## Fotosuratlar
 
----
+Wikimedia Commons, erkin litsenziyalar:
 
-## 🛠 Texnologiyalar Steki
-
-- **HTML5**: Gazeta va jurnal uslubidagi semantik belgilar.
-- **CSS3 (Vanilla)**: Tahririyat gridi, gorizontal skroll tasmalar, nafis shriftlar.
-- **JavaScript (ES6+)**: Kashfiyot ruletkasi algoritmi, xatcho'plarni brauzer xotirasida (localStorage) saqlash.
-- **Shriftlar**: Google Fonts (Fraunces, Plus Jakarta Sans).
-
----
-
-## 🔗 Havolalar
-
-- **GitHub Repositoriyasi**: [https://github.com/qodirovtoirbektts-jpg/toxa-1000things](https://github.com/qodirovtoirbektts-jpg/toxa-1000things)
-- **Jonli Veb-Sahifa (Live Demo)**: [https://qodirovtoirbektts-jpg.github.io/toxa-1000things/](https://qodirovtoirbektts-jpg.github.io/toxa-1000things/)
-
----
-
-### 👨‍💻 Muallif
-**Toxa (qodirovtoirbektts-jpg)**
+| Fayl | Muallif | Litsenziya |
+|---|---|---|
+| chorsu.jpg, chorsu-sopol.jpg | Alexey Komarov | CC BY-SA 4.0 |
+| osh-qozon.jpg | Ekrem Canli | CC BY-SA 3.0 |
+| osh.jpg | Ji-Elle | CC BY-SA 4.0 |
+| metro.jpg | VTCH | CC BY 3.0 |
+| chimyon.jpg, qora-sharshara.jpg | German Stimban | CC BY-SA 4.0 |
+| registon.jpg | Gustavo Jeronimo | CC BY 2.0 |
+| registon-2.jpg | veton.picq.fr | CC BY-SA 3.0 |
+| kalon.jpg | Ymblanter | CC BY-SA 4.0 |
+| xiva.jpg | LBM1948 | CC BY-SA 4.0 |
+| xiva-darvoza.jpg | Bgag | CC0 |
+| chorvoq.jpg | Anton Rakitskiy | Jamoat mulki |
+| hazrati-xizr.jpg | Bobyrr | CC BY-SA 4.0 |

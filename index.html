@@ -1,302 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1000things.at — The Best Hidden Gems, Culture & Lifestyle in Austria</title>
-  <meta name="description" content="Discover 1000things in Austria: authentic secret coffee spots, alpine hiking trails, rooftop bars, and vibrant cultural highlights across Vienna, Salzburg and Graz.">
+  <title>MINGJOY (Toxa) — Oʻzbekiston boʻylab qayerga borish kerak</title>
+  <meta name="description" content="MINGJOY — Toshkent, Samarqand, Buxoro va Xiva boʻyicha qoʻllanmalar: qayerda osh yeyish, qaysi togʻga chiqish, dam olish kunlari nima qilish.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- Weather & City Live Ticker -->
-  <aside class="city-ticker">
-    <div class="ticker-inner">
-      <span class="ticker-badge">🇦🇹 AUSTRIA TODAY</span>
-      <div class="ticker-text">
-        <span>🌤️ Vienna 19°C</span> • 
-        <span>☀️ Salzburg 18°C</span> • 
-        <span>⛅ Graz 21°C</span> • 
-        <span>✨ Today's Pick: Secret Courtyard Heuriger in Döbling</span>
-      </div>
+  <div class="topline">
+    <div class="container topline-row">
+      <span id="today"></span>
+      <span class="weather" id="weather"></span>
     </div>
-  </aside>
+  </div>
 
-  <!-- Magazine Header -->
-  <header class="mag-header" id="header">
-    <div class="header-container">
-      <div class="header-left">
-        <div class="city-selector-wrap">
-          <span class="pin-icon">📍</span>
-          <select id="citySelect" class="city-dropdown">
-            <option value="vienna">Vienna (Wien)</option>
-            <option value="salzburg">Salzburg</option>
-            <option value="graz">Graz</option>
-            <option value="innsbruck">Innsbruck</option>
+  <header class="header">
+    <div class="container header-row">
+      <a href="#" class="logo" aria-label="MINGJOY bosh sahifa">MINGJOY<span class="logo-badge">Toxa</span></a>
+
+      <nav class="nav" id="nav">
+        <a href="#bugun">Bugun nima qilay?</a>
+        <a href="#qollanmalar">Qoʻllanmalar</a>
+        <a href="#shaharlar">Shaharlar</a>
+        <a href="#obuna">Obuna</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="city-select">
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="sr-only">Shahar</span>
+          <select id="citySelect">
+            <option value="all">Hamma shaharlar</option>
+            <option value="toshkent">Toshkent</option>
+            <option value="samarqand">Samarqand</option>
+            <option value="buxoro">Buxoro</option>
+            <option value="xiva">Xiva</option>
           </select>
-        </div>
-      </div>
-
-      <a href="#" class="brand-title">
-        <span class="brand-1000">1000</span><span class="brand-things">things<strong>.at</strong></span>
-      </a>
-
-      <div class="header-right">
-        <nav class="nav-links" id="navLinks">
-          <a href="#discover" class="nav-link">Discovery Roulette</a>
-          <a href="#guides" class="nav-link">Top Guides</a>
-          <a href="#neighborhoods" class="nav-link">Districts</a>
-          <a href="#gastronomy" class="nav-link">Food & Wine</a>
-        </nav>
-        <button class="btn btn-primary btn-sm" id="savedItemsToggleBtn">
-          🔖 Bookmarks (<span id="bookmarkCount">0</span>)
+        </label>
+        <button class="saved-btn" id="savedOpen" aria-label="Saqlanganlar">
+          <i class="fa-regular fa-bookmark"></i>
+          <span id="savedCount">0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menyu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Editorial Hero -->
-    <section class="hero-section">
-      <div class="hero-container">
-        <div class="hero-main-story">
-          <div class="story-badge">FEATURED EDITORIAL OF THE WEEK</div>
-          <h1 class="story-title">
-            The 10 Most Magical Hidden Rooftop Bars in Vienna You Won't Find in Guidebooks
-          </h1>
-          <p class="story-lead">
-            From bohemian greenhouse lofts perched above Neubau to candlelit terraces overlooking historic St. Stephen's Gothic spires, here are the city's finest elevated sanctuaries.
+    <section class="hero container">
+      <article class="lead-story">
+        <a href="#qollanmalar" class="lead-img">
+          <img src="img/chorsu.jpg" alt="Chorsu bozorida quruq meva va yongʻoq sotayotgan ayollar" width="960" height="640">
+        </a>
+        <div class="lead-text">
+          <p class="kicker">Toshkent · Bozor</p>
+          <h1>Chorsu bozori: nimani qaysi qatordan olish kerak</h1>
+          <p class="dek">
+            Gumbaz ostida — goʻsht va sut, tashqarida — meva, ziravor va non. Ertalab soat 8 gacha borsangiz,
+            olomon kam boʻladi, sotuvchilar ham savdolashishga koʻproq rozi.
           </p>
-          <div class="story-author-row">
-            <span class="author-name">By Sophie Zehetner</span>
-            <span>•</span>
-            <span class="read-time">7 min read</span>
-            <span>•</span>
-            <button class="bookmark-btn" onclick="toggleBookmark('Vienna Hidden Rooftop Bars')">🔖 Save to List</button>
+          <div class="byline">
+            <span>Nodira Usmonova</span>
+            <span>8 daqiqada oʻqiladi</span>
+            <button class="save" data-save="chorsu" aria-pressed="false"><i class="fa-regular fa-bookmark"></i> Saqlash</button>
           </div>
         </div>
+      </article>
 
-        <div class="hero-visual-card">
-          <div class="visual-art-box">
-            <div class="vienna-skyline-art">
-              <div class="cathedral-silhouette"></div>
-              <div class="ferris-wheel-silhouette"></div>
-            </div>
-            <div class="curator-quote">
-              "Austria is best experienced when you wander two streets off the beaten path."
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Discovery Roulette -->
-    <section class="roulette-section" id="discover">
-      <div class="container">
-        <div class="roulette-box">
-          <div class="roulette-header">
-            <span class="sub-header">WHAT SHOULD I DO TODAY?</span>
-            <h2>The 1000things Daily Adventure Generator</h2>
-            <p>Select your mood, and our Viennese local editors will immediately unveil your perfect itinerary.</p>
-          </div>
-
-          <div class="mood-selector-row" id="moodButtons">
-            <button class="mood-btn active" data-mood="coffee">☕ Cozy Specialty Coffee</button>
-            <button class="mood-btn" data-mood="hike">🥾 Alpine Ridge Hike</button>
-            <button class="mood-btn" data-mood="bar">🍸 Secret Speakeasy Bar</button>
-            <button class="mood-btn" data-mood="art">🎨 Underground Art & Vinyl</button>
-          </div>
-
-          <div class="roulette-result-card" id="rouletteResult">
-            <div class="result-badge" id="resDistrict">Neubau, 7th District</div>
-            <h3 id="resTitle">Café Burggasse 24: Vintage Fashion Meets Flat White Haven</h3>
-            <p id="resDesc">A greenhouse-lit converted vintage store with an open fireplace, towering fiddle-leaf figs, and specialty cardamom buns baked fresh every morning.</p>
-            <div class="result-tags" id="resTags">
-              <span>#SpecialtyCoffee</span><span>#VintageFashion</span><span>#FireplaceCozy</span>
-            </div>
-            <button class="btn btn-outline" id="spinAgainBtn">🎲 Surprise Me Again</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Top 10 Guides -->
-    <section class="guides-section" id="guides">
-      <div class="container">
-        <div class="section-head-row">
+      <aside class="side-stories">
+        <h2 class="side-title">Shuningdek</h2>
+        <a class="side-story" href="#qollanmalar">
+          <img src="img/osh.jpg" alt="Lagandagi osh" loading="lazy" width="960" height="640">
           <div>
-            <span class="sub-header">CURATED ESSENTIALS</span>
-            <h2>Top 10 Guides of the Season</h2>
+            <p class="kicker">Ovqat</p>
+            <h3>Osh soat nechagacha bor? Toshkentdagi beshta qozon</h3>
           </div>
-          <div class="guide-filter-pills">
-            <button class="pill active" data-filter="all">All</button>
-            <button class="pill" data-filter="food">Eat & Drink</button>
-            <button class="pill" data-filter="outdoors">Outdoors</button>
-            <button class="pill" data-filter="culture">Culture</button>
+        </a>
+        <a class="side-story" href="#qollanmalar">
+          <img src="img/metro.jpg" alt="Toshkent metrosining yerusti bekati va poyezd" loading="lazy" width="960" height="640">
+          <div>
+            <p class="kicker">Shahar</p>
+            <h3>Metroda bir kunlik sayr: qaysi bekatlarda tushish kerak</h3>
           </div>
-        </div>
-
-        <div class="guides-grid" id="guidesGrid">
-          <!-- Guide 1 -->
-          <article class="guide-card" data-cat="food">
-            <div class="guide-art art-wine">🍷</div>
-            <div class="guide-content">
-              <span class="guide-tag">WINE & HEURIGER</span>
-              <h3>The Secret Organic Vineyards of Grinzing & Kahlenberg</h3>
-              <p>Stroll through leafy vineyard terraces, sip Grüner Veltliner with artisanal Austrian sourdough bread.</p>
-              <div class="guide-foot">
-                <span>By Lukas Bauer</span>
-                <button class="bookmark-btn" onclick="toggleBookmark('Secret Organic Vineyards')">🔖 Save</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Guide 2 -->
-          <article class="guide-card" data-cat="outdoors">
-            <div class="guide-art art-alpine">🏔️</div>
-            <div class="guide-content">
-              <span class="guide-tag">ALPINE GETAWAY</span>
-              <h3>Hallstatt Alternative: 5 Serene Mountain Lakes with Zero Crowds</h3>
-              <p>Discover Altausseer See and Gosausee with crystal turquoise waters and panoramic Dachstein glacier reflections.</p>
-              <div class="guide-foot">
-                <span>By Marie Huber</span>
-                <button class="bookmark-btn" onclick="toggleBookmark('5 Serene Mountain Lakes')">🔖 Save</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Guide 3 -->
-          <article class="guide-card" data-cat="culture">
-            <div class="guide-art art-museum">🏛️</div>
-            <div class="guide-content">
-              <span class="guide-tag">VIENNA MODERNISM</span>
-              <h3>In the Footsteps of Gustav Klimt & Egon Schiele</h3>
-              <p>An architectural walk through Secession, Belvedere Palace, and the iconic Otto Wagner pavilion.</p>
-              <div class="guide-foot">
-                <span>By Florian Pichler</span>
-                <button class="bookmark-btn" onclick="toggleBookmark('Klimt & Schiele Walk')">🔖 Save</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Guide 4 -->
-          <article class="guide-card" data-cat="food">
-            <div class="guide-art art-cafe">🥐</div>
-            <div class="guide-content">
-              <span class="guide-tag">BAKERY TRAIL</span>
-              <h3>Where to Find Vienna's Flakiest Pistachio Croissants</h3>
-              <p>From Öfferl to Joseph Brot, the ultimate artisan bakery crawl for pastry purists.</p>
-              <div class="guide-foot">
-                <span>By Anna Winkler</span>
-                <button class="bookmark-btn" onclick="toggleBookmark('Flakiest Pistachio Croissants')">🔖 Save</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
+        </a>
+        <a class="side-story" href="#shaharlar">
+          <img src="img/xiva-darvoza.jpg" alt="Kechki payt yoritilgan Xiva darvozasi" loading="lazy" width="960" height="640">
+          <div>
+            <p class="kicker">Sayohat</p>
+            <h3>Xivaga poyezdda: chipta, joy va yoʻlda nima olish kerak</h3>
+          </div>
+        </a>
+      </aside>
     </section>
 
-    <!-- Vienna Neighborhoods -->
-    <section class="neighborhoods-section" id="neighborhoods">
+    <section class="section today" id="bugun">
       <div class="container">
-        <div class="section-head-centered">
-          <span class="sub-header">VIENNA DISTRICT EXPLORER</span>
-          <h2>Explore Vienna by Neighborhood</h2>
+        <div class="today-head">
+          <h2>Bugun nima qilay?</h2>
+          <p class="muted">Kayfiyatingizni tanlang — bitta joy taklif qilamiz. Yoqmasa, boshqasini soʻrang.</p>
+        </div>
+        <div class="moods" id="moods">
+          <button class="mood active" data-mood="osh"><i class="fa-solid fa-bowl-rice"></i> Mazali ovqat</button>
+          <button class="mood" data-mood="tog"><i class="fa-solid fa-mountain-sun"></i> Togʻ va tabiat</button>
+          <button class="mood" data-mood="tarix"><i class="fa-solid fa-landmark"></i> Tarix</button>
+          <button class="mood" data-mood="shahar"><i class="fa-solid fa-train-subway"></i> Shahar boʻylab sayr</button>
         </div>
 
-        <div class="districts-grid">
-          <div class="district-card">
-            <div class="district-num">07</div>
-            <h3>Neubau</h3>
-            <span class="district-vibe">Creative, Independent & Hipster</span>
-            <p>Home to concept boutiques on Lindengasse, design cafes, and the lively MuseumsQuartier courtyards.</p>
-          </div>
-
-          <div class="district-card">
-            <div class="district-num">02</div>
-            <h3>Leopoldstadt</h3>
-            <span class="district-vibe">Danube Canal Vibes & Karmelitermarkt</span>
-            <p>Vibrant Jewish quarter history, riverside open-air bars, and the sprawling ancient woods of the Prater park.</p>
-          </div>
-
-          <div class="district-card">
-            <div class="district-num">01</div>
-            <h3>Innere Stadt</h3>
-            <span class="district-vibe">Imperial Grandeur & Hidden Passages</span>
-            <p>Cobblestone backstreets, quiet courtyards (Pawlatschen), and traditional timeless coffee houses.</p>
+        <div class="pick" id="pick" aria-live="polite">
+          <img id="pickImg" src="img/osh-qozon.jpg" alt="">
+          <div class="pick-text">
+            <p class="kicker" id="pickPlace"></p>
+            <h3 id="pickTitle"></h3>
+            <p id="pickDesc"></p>
+            <p class="pick-tip"><i class="fa-regular fa-lightbulb"></i> <span id="pickTip"></span></p>
+            <button class="btn btn-outline" id="pickNext"><i class="fa-solid fa-rotate"></i> Boshqasini koʻrsat</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Newsletter -->
-    <section class="newsletter-section">
+    <section class="section" id="qollanmalar">
       <div class="container">
-        <div class="mag-newsletter-box">
-          <span class="sub-header">THE 1000THINGS MORNING ESPRESSO</span>
-          <h2>Every Thursday: The 5 Best Weekend Tips in Your Inbox</h2>
-          <p>Join over 180,000 Austria explorers. No spam, only genuine secret addresses.</p>
-          <form class="mag-form" id="magNewsletterForm">
-            <input type="email" placeholder="Your email address" required id="magEmail">
-            <button type="submit" class="btn btn-primary">Subscribe Free</button>
-          </form>
-          <div class="mag-feedback" id="magFeedback"></div>
+        <div class="row-head">
+          <h2>Qoʻllanmalar</h2>
+          <div class="pills" id="pills">
+            <button class="pill active" data-cat="all">Hammasi</button>
+            <button class="pill" data-cat="ovqat">Ovqat</button>
+            <button class="pill" data-cat="tabiat">Tabiat</button>
+            <button class="pill" data-cat="tarix">Tarix</button>
+          </div>
         </div>
+        <p class="filter-note" id="filterNote" hidden></p>
+        <div class="guides" id="guides"></div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="shaharlar">
+      <div class="container">
+        <h2>Toshkentdan qanday borish mumkin</h2>
+        <p class="muted section-intro">Vaqtlar taxminiy, poyezd jadvali mavsumga qarab oʻzgaradi. Chiptani railway.uz saytidan oling.</p>
+        <div class="cities">
+          <article class="city">
+            <img src="img/hazrati-xizr.jpg" alt="Toshkentdagi Hazrati Xizr masjidiga olib boruvchi zinapoya" loading="lazy" width="960" height="640">
+            <h3>Toshkent</h3>
+            <p>Eski shahar, Chorsu va Hazrati Imom majmuasi bir-biriga yaqin — bir kunda piyoda aylansa boʻladi.</p>
+            <button class="city-link" data-city="toshkent">Toshkent qoʻllanmalari <i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="city">
+            <img src="img/registon-2.jpg" alt="Samarqanddagi Registon maydoni" loading="lazy" width="960" height="640">
+            <h3>Samarqand</h3>
+            <p><strong>Afrosiyob</strong> poyezdida taxminan 2 soat 10 daqiqa. Bir kecha qolish kerak, bir kun kamlik qiladi.</p>
+            <button class="city-link" data-city="samarqand">Samarqand qoʻllanmalari <i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="city">
+            <img src="img/kalon.jpg" alt="Buxorodagi Kalon minorasi" loading="lazy" width="960" height="640">
+            <h3>Buxoro</h3>
+            <p>Tezyurar poyezdda 4 soatga yaqin. Eski shahar ixcham, hamma joyga piyoda yetib borasiz.</p>
+            <button class="city-link" data-city="buxoro">Buxoro qoʻllanmalari <i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="city">
+            <img src="img/xiva.jpg" alt="Xivadagi Ichan qalʼa gumbazlari" loading="lazy" width="960" height="640">
+            <h3>Xiva</h3>
+            <p>Poyezdda bir kecha yoʻl yuriladi yoki Urganchgacha samolyotda 1,5 soat. Ichan qalʼa kechqurun ayniqsa chiroyli.</p>
+            <button class="city-link" data-city="xiva">Xiva qoʻllanmalari <i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="obuna">
+      <div class="container newsletter">
+        <div>
+          <h2>Har payshanba — dam olish kunlari uchun beshta joy</h2>
+          <p class="muted">Bitta qisqa xat. Reklama yoʻq, istalgan payt obunani bekor qilish mumkin.</p>
+        </div>
+        <form class="news-form" id="newsForm" novalidate>
+          <label class="sr-only" for="newsEmail">Elektron pochta</label>
+          <input type="email" id="newsEmail" placeholder="Elektron pochtangiz" autocomplete="email">
+          <button type="submit" class="btn btn-primary">Obuna boʻlish</button>
+          <p class="form-msg" id="newsMsg" role="status"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- Bookmark Modal -->
-  <div class="modal-overlay" id="bookmarkModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Your Saved 1000things Archive</h3>
-        <button class="modal-close" id="closeBookmarkBtn">&times;</button>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo logo-light">MINGJOY<span class="logo-badge">Toxa</span></p>
+        <p class="footer-about">Oʻzbekiston boʻylab qayerga borish, nima yeyish va nimani koʻrish haqida qoʻllanmalar.</p>
       </div>
-      <ul class="bookmark-list" id="bookmarkList">
-        <li class="empty-state">No saved guides yet. Click 🔖 Save on any article!</li>
+      <div>
+        <h4>Shaharlar</h4>
+        <button class="footer-link" data-city="toshkent">Toshkent</button>
+        <button class="footer-link" data-city="samarqand">Samarqand</button>
+        <button class="footer-link" data-city="buxoro">Buxoro</button>
+        <button class="footer-link" data-city="xiva">Xiva</button>
+      </div>
+      <div>
+        <h4>Bogʻlanish</h4>
+        <a href="https://t.me/" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram kanal</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="#obuna"><i class="fa-regular fa-envelope"></i> Haftalik xat</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© 2026 MINGJOY — oʻylab topilgan nashr, portfolio uchun UI namunasi. Muallif — Toxa.</small>
+      <small>Fotosuratlar: Wikimedia Commons, <a href="#" id="creditsOpen">mualliflar roʻyxati</a>.</small>
+    </div>
+    <div class="container credits" id="credits" hidden>
+      <ul>
+        <li>Chorsu bozori (2 ta surat) — Alexey Komarov, CC BY-SA 4.0</li>
+        <li>Osh qozoni — Ekrem Canli, CC BY-SA 3.0</li>
+        <li>Osh — Ji-Elle, CC BY-SA 4.0</li>
+        <li>Metro — VTCH, CC BY 3.0</li>
+        <li>Chimyon, Qora sharshara — German Stimban, CC BY-SA 4.0</li>
+        <li>Registon — Gustavo Jeronimo, CC BY 2.0</li>
+        <li>Registon (2) — veton.picq.fr, CC BY-SA 3.0</li>
+        <li>Kalon minorasi — Ymblanter, CC BY-SA 4.0</li>
+        <li>Xiva — LBM1948, CC BY-SA 4.0</li>
+        <li>Xiva darvozasi — Bgag, CC0</li>
+        <li>Chorvoq — Anton Rakitskiy, jamoat mulki</li>
+        <li>Hazrati Xizr — Bobyrr, CC BY-SA 4.0</li>
       </ul>
+    </div>
+  </footer>
+
+  <div class="modal" id="savedModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
+      <div class="modal-head">
+        <h3 id="savedTitle">Saqlanganlar</h3>
+        <button class="icon-btn" id="savedClose" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ul class="saved-list" id="savedList"></ul>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="mag-footer">
-    <div class="container footer-grid">
-      <div class="footer-col brand-col">
-        <div class="brand-title">
-          <span class="brand-1000">1000</span><span class="brand-things">things<strong>.at</strong></span>
-        </div>
-        <p>The leading digital lifestyle guide showcasing authentic travel, hidden local gems, and cultural highlights across Austria.</p>
-        <p class="copyright">&copy; 2026 1000things Media GmbH. Curated with affection for <strong>Toxa</strong>.</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>CITIES</h4>
-        <a href="#">Vienna / Wien</a>
-        <a href="#">Salzburg</a>
-        <a href="#">Graz</a>
-        <a href="#">Innsbruck</a>
-        <a href="#">Linz</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>TOPICS</h4>
-        <a href="#">Culinary & Cafes</a>
-        <a href="#">Alpine Hikes</a>
-        <a href="#">Secret Rooftops</a>
-        <a href="#">Weekend Trips</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>EDITORIAL</h4>
-        <span>Redaktion: redaktion@1000things.at</span>
-        <span>Partnerships & Ads: partner@1000things.at</span>
-      </div>
-    </div>
-  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

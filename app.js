@@ -1,189 +1,308 @@
-// 1000things.at Interactive App Logic
+const guides = [
+  {
+    id: 'chorsu', city: 'toshkent', cat: 'ovqat', img: 'chorsu-sopol.jpg',
+    title: 'Chorsu bozori: nimani qaysi qatordan olish kerak',
+    text: 'Quruq meva — gumbaz yonidagi qatorlarda, sopol idishlar — chiqish tomonda. Narxni soʻrab, keyin ikki-uch joyni solishtiring.',
+    author: 'Nodira Usmonova', min: 8
+  },
+  {
+    id: 'osh', city: 'toshkent', cat: 'ovqat', img: 'osh-qozon.jpg',
+    title: 'Osh soat nechagacha bor? Toshkentdagi beshta qozon',
+    text: 'Katta oshxonalarda osh tushgacha tugab qoladi. Soat 12 dan oldin boring, juma kuni esa navbat ikki barobar uzun boʻladi.',
+    author: 'Bekzod Rahimov', min: 6
+  },
+  {
+    id: 'chimyon', city: 'toshkent', cat: 'tabiat', img: 'chimyon.jpg',
+    title: 'Chimyonga bir kunlik safar: qayerdan yoʻlga chiqish kerak',
+    text: 'Toshkentdan mashinada 1,5–2 soat. Katta Chimyon choʻqqisiga chiqish tayyorgarlik talab qiladi, boshlovchilar uchun Beldersoy yaxshiroq.',
+    author: 'Sherzod Aliyev', min: 7
+  },
+  {
+    id: 'sharshara', city: 'toshkent', cat: 'tabiat', img: 'qora-sharshara.jpg',
+    title: 'Qora sharshara: bahorda borgan maʼqul',
+    text: 'Qor erigan paytda suv koʻp boʻladi, avgustga kelib sharshara ingichka boʻlib qoladi. Yoʻl toshloq — krossovka emas, botinka kiying.',
+    author: 'Sherzod Aliyev', min: 4
+  },
+  {
+    id: 'chorvoq', city: 'toshkent', cat: 'tabiat', img: 'chorvoq.jpg',
+    title: 'Chorvoq: dam olish maskanisiz qanday dam olish mumkin',
+    text: 'Yozda sohilga yaqin joylar band boʻladi. Bir kun qolish uchun chodir olib, Yusufxona tomondagi qirgʻoqlarga boring.',
+    author: 'Malika Yoqubova', min: 5
+  },
+  {
+    id: 'registon', city: 'samarqand', cat: 'tarix', img: 'registon.jpg',
+    title: 'Registonni qachon koʻrish kerak: ertalab, kechqurun va kechasi',
+    text: 'Ulugʻbek madrasasi XV asrda, Sherdor va Tillakori XVII asrda qurilgan. Ertalab soat 9 gacha odam kam, kechqurun chiroqlar yoqiladi.',
+    author: 'Nodira Usmonova', min: 9
+  },
+  {
+    id: 'kalon', city: 'buxoro', cat: 'tarix', img: 'kalon.jpg',
+    title: 'Buxoroda bir kun: Kalon minorasidan Labi Hovuzgacha',
+    text: 'Minora 1127-yilda qurilgan, balandligi 46 metrga yaqin. Undan Labi Hovuzgacha piyoda 15 daqiqa — yoʻl-yoʻlakay toqilar ostidan oʻtasiz.',
+    author: 'Bekzod Rahimov', min: 7
+  },
+  {
+    id: 'xiva', city: 'xiva', cat: 'tarix', img: 'xiva.jpg',
+    title: 'Ichan qalʼa ichida qayerga chiqib, qayerdan qarash kerak',
+    text: 'Yagona chipta bilan koʻp muzeylarga kirasiz. Kun botishini Kuhna Ark devoridan tomosha qilish odat boʻlib qolgan.',
+    author: 'Malika Yoqubova', min: 6
+  }
+];
 
-const rouletteData = {
-  coffee: [
+const picks = {
+  osh: [
     {
-      district: "Neubau, 7th District",
-      title: "Café Burggasse 24: Vintage Fashion Meets Flat White Haven",
-      desc: "A greenhouse-lit converted vintage store with an open fireplace, towering fiddle-leaf figs, and specialty cardamom buns baked fresh every morning.",
-      tags: ["#SpecialtyCoffee", "#VintageFashion", "#FireplaceCozy"]
+      img: 'osh-qozon.jpg', place: 'Toshkent · Teleminora yonida',
+      title: 'Katta qozonda pishgan osh',
+      desc: 'Tushlikka katta oshxonalardan biriga boring: qozonlar bir necha xil boʻladi, toʻyoshi ham, choyxona oshi ham.',
+      tip: 'Soat 12 gacha boring — keyin eng mazali qismi tugab qoladi.'
     },
     {
-      district: "Alsergrund, 9th District",
-      title: "Caffè Couture: Single-Origin Espresso in the Palais",
-      desc: "Founded by an Austrian barista champion, offering rotating microlot pour-overs under Renaissance vaulted ceilings.",
-      tags: ["#PourOver", "#BaristaChampion", "#HistoricVienna"]
+      img: 'chorsu.jpg', place: 'Toshkent · Chorsu',
+      title: 'Bozorda nonushta',
+      desc: 'Tandirdan endi uzilgan non, qaymoq va asal. Bozorning ichida choy beradigan kichik joylar bor.',
+      tip: 'Patir nonni ertalab oling, tushga yaqin qolmaydi.'
     }
   ],
-  hike: [
+  tog: [
     {
-      district: "Döbling, 19th District",
-      title: "Stadtwanderweg 1: Through Grinzing Vineyards to Stefaniewarte",
-      desc: "An 11-km scenic loop weaving past historic wine taverns, ascending through ancient beech forests to panoramic Danube panoramas.",
-      tags: ["#VineyardHike", "#DanubeViews", "#HeurigerStop"]
+      img: 'chimyon.jpg', place: 'Toshkent viloyati · Chimyon',
+      title: 'Beldersoyga sayr',
+      desc: 'Shahardan 1,5–2 soatlik yoʻl. Kanatli yoʻl bilan tepaga chiqib, pastga piyoda tushish mumkin.',
+      tip: 'Togʻda shahardan 8–10 daraja sovuqroq — qalinroq kiyim oling.'
     },
     {
-      district: "Rax-Schneeberg Group, Lower Austria",
-      title: "Ottohaus Alpine Ridge Trail (1,644m)",
-      desc: "Just 1 hour south of Vienna via train, take the cable car to dramatic limestone cliffs and traditional Kaiserschmarrn.",
-      tags: ["#AlpineRidge", "#MountainHut", "#HighAltitude"]
+      img: 'chorvoq.jpg', place: 'Toshkent viloyati · Chorvoq',
+      title: 'Suv boʻyida bir kun',
+      desc: 'Chorvoq suv omboriga yetib borib, qirgʻoq boʻylab yuring. Bahor va kuzda odam kam boʻladi.',
+      tip: 'Qishda yoʻlda muz boʻlishi mumkin — ob-havoni tekshirib chiqing.'
     }
   ],
-  bar: [
+  tarix: [
     {
-      district: "Innere Stadt, 1st District",
-      title: "Tür 7: Bespoke Cocktails Behind an Unmarked Door",
-      desc: "Ring the buzzer for a cozy living-room speakeasy with no menu. The bartender invents a custom drink tailored to your mood.",
-      tags: ["#Speakeasy", "#CustomCocktails", "#SecretDoor"]
+      img: 'registon.jpg', place: 'Samarqand · Registon',
+      title: 'Uchta madrasa, bitta maydon',
+      desc: 'Afrosiyob poyezdida erta tongda chiqsangiz, tushgacha Registon va Shohi Zindani koʻrib ulgurasiz.',
+      tip: 'Kechki chiroqlarni koʻrish uchun qaytish chiptasini kechroqqa oling.'
     },
     {
-      district: "Neubau, 7th District",
-      title: "Botanical Garden Bar: Rooftop Negronis Under Fig Trees",
-      desc: "Hidden above an indie cinema, this oasis serves floral gin infusions with vintage jazz vinyl playing on turntable.",
-      tags: ["#RooftopBar", "#VinylJazz", "#BotanicalGin"]
+      img: 'kalon.jpg', place: 'Buxoro · Poi Kalon',
+      title: 'Kalon minorasi',
+      desc: 'Buxoroning eng baland inshooti. Atrofidagi masjid va madrasa bilan birga bitta majmua.',
+      tip: 'Quyosh botishidan bir soat oldin boring — gʻisht oltin rangga kiradi.'
     }
   ],
-  art: [
+  shahar: [
     {
-      district: "Leopoldstadt, 2nd District",
-      title: "T/abor: Independent Vinyl Listening Bar & Risograph Press",
-      desc: "An intimate experimental warehouse space hosting indie artist exhibitions, natural Austrian ciders, and rare funk vinyl.",
-      tags: ["#VinylListening", "#Risograph", "#IndieArt"]
+      img: 'metro.jpg', place: 'Toshkent · Metro',
+      title: 'Metroda sayr',
+      desc: 'Eski bekatlarning har biri alohida bezatilgan. Bitta chipta bilan istagancha bekatda tushib, qayta chiqmasdan yurishingiz mumkin.',
+      tip: 'Soat 8–9 va 18–19 orasida juda gavjum boʻladi.'
     },
     {
-      district: "MuseumsQuartier, 7th District",
-      title: "Mumok Rooftop & Secret Sculptural Courtyards",
-      desc: "Explore modern Pop Art and Viennese Actionism, then unwind in the iconic outdoor Enzis loungers with local spritzers.",
-      tags: ["#ModernArt", "#MQEnzis", "#Exhibitions"]
+      img: 'hazrati-xizr.jpg', place: 'Toshkent · Eski shahar',
+      title: 'Hazrati Xizrdan Chorsugacha piyoda',
+      desc: 'Masjid tepalikda turadi, u yerdan Chorsu tomonga 20 daqiqada tushasiz. Yoʻlda eski mahallalar koʻchalari bor.',
+      tip: 'Masjidga kirganda ayollar roʻmol oʻrashi kerak.'
     }
   ]
 };
 
-let savedBookmarks = JSON.parse(localStorage.getItem('toxa1000Bookmarks') || '[]');
+const weather = [
+  ['Toshkent', 4], ['Samarqand', 6], ['Buxoro', 7], ['Xiva', 2]
+];
 
-function updateBookmarkCount() {
-  const countEl = document.getElementById('bookmarkCount');
-  if (countEl) countEl.textContent = savedBookmarks.length;
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem('mingjoy-saved')) || []; } catch { saved = []; }
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-function toggleBookmark(title) {
-  if (savedBookmarks.includes(title)) {
-    savedBookmarks = savedBookmarks.filter(item => item !== title);
-    alert(`Removed "${title}" from your bookmarks!`);
+function guideById(id) { return guides.find((g) => g.id === id); }
+
+function syncSaveButtons() {
+  $$('[data-save]').forEach((b) => {
+    const on = saved.includes(b.dataset.save);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.innerHTML = `<i class="fa-${on ? 'solid' : 'regular'} fa-bookmark"></i> ${on ? 'Saqlangan' : 'Saqlash'}`;
+  });
+  $('#savedCount').textContent = saved.length;
+}
+
+function toggleSave(id) {
+  const g = guideById(id);
+  if (saved.includes(id)) {
+    saved = saved.filter((x) => x !== id);
+    toast('Saqlanganlardan olib tashlandi');
   } else {
-    savedBookmarks.push(title);
-    alert(`Saved "${title}" to your 1000things reading list!`);
+    saved.push(id);
+    toast(`«${g.title}» saqlandi`);
   }
-  localStorage.setItem('toxa1000Bookmarks', JSON.stringify(savedBookmarks));
-  updateBookmarkCount();
-  renderBookmarkList();
+  localStorage.setItem('mingjoy-saved', JSON.stringify(saved));
+  syncSaveButtons();
+  renderSaved();
 }
 
-function renderBookmarkList() {
-  const list = document.getElementById('bookmarkList');
-  if (!list) return;
-  if (savedBookmarks.length === 0) {
-    list.innerHTML = `<li class="empty-state">No saved guides yet. Click 🔖 Save on any article!</li>`;
+function renderSaved() {
+  const list = $('#savedList');
+  if (!saved.length) {
+    list.innerHTML = '<li class="empty">Hali hech narsa saqlanmagan. Maqola ostidagi <i class="fa-regular fa-bookmark"></i> belgisini bosing.</li>';
     return;
   }
-  list.innerHTML = savedBookmarks.map((item, idx) => `
-    <li>
-      <span>${item}</span>
-      <button onclick="toggleBookmark('${item}')" style="color: #e63946; font-size: 0.8rem;">Remove</button>
-    </li>
-  `).join('');
+  list.innerHTML = saved.map((id) => {
+    const g = guideById(id);
+    return `<li>
+      <img src="img/${g.img}" alt="">
+      <div><p>${g.title}</p><small>${g.author} · ${g.min} daqiqa</small></div>
+      <button class="icon-btn" data-remove="${id}" aria-label="Olib tashlash"><i class="fa-solid fa-trash-can"></i></button>
+    </li>`;
+  }).join('');
+}
+
+const cityNames = { toshkent: 'Toshkent', samarqand: 'Samarqand', buxoro: 'Buxoro', xiva: 'Xiva' };
+let cat = 'all';
+let city = 'all';
+
+function renderGuides() {
+  const list = guides.filter((g) => (cat === 'all' || g.cat === cat) && (city === 'all' || g.city === city));
+  const note = $('#filterNote');
+  note.hidden = city === 'all';
+  note.innerHTML = city === 'all' ? '' :
+    `${cityNames[city]} boʻyicha koʻrsatilmoqda. <button id="clearCity">Hammasini koʻrsatish</button>`;
+
+  $('#guides').innerHTML = list.length ? list.map((g) => `
+    <article class="guide">
+      <img src="img/${g.img}" alt="" loading="lazy" width="960" height="640">
+      <p class="kicker">${cityNames[g.city]}</p>
+      <h3>${g.title}</h3>
+      <p class="guide-text">${g.text}</p>
+      <div class="byline">
+        <span>${g.author}</span>
+        <span>${g.min} daqiqa</span>
+        <button class="save" data-save="${g.id}"></button>
+      </div>
+    </article>`).join('')
+    : '<p class="muted">Bu tanlov boʻyicha hozircha maqola yoʻq.</p>';
+  syncSaveButtons();
+}
+
+function setCity(value) {
+  city = value;
+  $('#citySelect').value = value;
+  renderGuides();
+}
+
+let mood = 'osh';
+let pickIndex = 0;
+function renderPick() {
+  const p = picks[mood][pickIndex % picks[mood].length];
+  const box = $('#pick');
+  box.classList.add('fade');
+  setTimeout(() => {
+    $('#pickImg').src = `img/${p.img}`;
+    $('#pickImg').alt = p.title;
+    $('#pickPlace').textContent = p.place;
+    $('#pickTitle').textContent = p.title;
+    $('#pickDesc').textContent = p.desc;
+    $('#pickTip').textContent = p.tip;
+    box.classList.remove('fade');
+  }, 150);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  updateBookmarkCount();
+  const months = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
+  const days = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
+  const d = new Date();
+  $('#today').textContent = `${d.getDate()}-${months[d.getMonth()]}, ${days[d.getDay()]}`;
+  $('#weather').innerHTML = weather.map(([c, t]) => `<span>${c} ${t > 0 ? '+' : ''}${t}°</span>`).join('');
 
-  // Discovery Roulette
-  let currentMood = 'coffee';
-  let currentIndex = 0;
+  renderGuides();
+  renderSaved();
+  renderPick();
 
-  const moodBtns = document.querySelectorAll('#moodButtons .mood-btn');
-  const resDistrict = document.getElementById('resDistrict');
-  const resTitle = document.getElementById('resTitle');
-  const resDesc = document.getElementById('resDesc');
-  const resTags = document.getElementById('resTags');
-  const spinBtn = document.getElementById('spinAgainBtn');
+  document.addEventListener('click', (e) => {
+    const save = e.target.closest('[data-save]');
+    if (save) { toggleSave(save.dataset.save); return; }
 
-  function updateRouletteCard() {
-    const list = rouletteData[currentMood];
-    const item = list[currentIndex % list.length];
-    if (resDistrict) resDistrict.textContent = item.district;
-    if (resTitle) resTitle.textContent = item.title;
-    if (resDesc) resDesc.textContent = item.desc;
-    if (resTags) {
-      resTags.innerHTML = item.tags.map(t => `<span>${t}</span>`).join('');
+    const rm = e.target.closest('[data-remove]');
+    if (rm) { toggleSave(rm.dataset.remove); return; }
+
+    const cityBtn = e.target.closest('[data-city]');
+    if (cityBtn) {
+      setCity(cityBtn.dataset.city);
+      $('#qollanmalar').scrollIntoView({ behavior: 'smooth' });
+      return;
     }
-  }
-
-  moodBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      moodBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentMood = btn.getAttribute('data-mood');
-      currentIndex = 0;
-      updateRouletteCard();
-    });
+    if (e.target.id === 'clearCity') setCity('all');
   });
 
-  if (spinBtn) {
-    spinBtn.addEventListener('click', () => {
-      currentIndex++;
-      updateRouletteCard();
-    });
-  }
+  $('#citySelect').addEventListener('change', (e) => setCity(e.target.value));
 
-  // Guide Category Filter
-  const pills = document.querySelectorAll('.guide-filter-pills .pill');
-  const cards = document.querySelectorAll('.guide-card');
-
-  pills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      pills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const cat = pill.getAttribute('data-filter');
-
-      cards.forEach(card => {
-        const cCat = card.getAttribute('data-cat');
-        if (cat === 'all' || cCat === cat) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
+  $('#pills').addEventListener('click', (e) => {
+    const p = e.target.closest('.pill');
+    if (!p) return;
+    $$('.pill').forEach((x) => x.classList.remove('active'));
+    p.classList.add('active');
+    cat = p.dataset.cat;
+    renderGuides();
   });
 
-  // Bookmark Modal
-  const bookmarkModal = document.getElementById('bookmarkModal');
-  const savedToggleBtn = document.getElementById('savedItemsToggleBtn');
-  const closeBookmarkBtn = document.getElementById('closeBookmarkBtn');
+  $('#moods').addEventListener('click', (e) => {
+    const m = e.target.closest('.mood');
+    if (!m) return;
+    $$('.mood').forEach((x) => x.classList.remove('active'));
+    m.classList.add('active');
+    mood = m.dataset.mood;
+    pickIndex = 0;
+    renderPick();
+  });
+  $('#pickNext').addEventListener('click', () => { pickIndex++; renderPick(); });
 
-  if (savedToggleBtn && bookmarkModal) {
-    savedToggleBtn.addEventListener('click', () => {
-      renderBookmarkList();
-      bookmarkModal.classList.add('active');
-    });
-  }
+  const modal = $('#savedModal');
+  const openModal = (open) => {
+    modal.classList.toggle('open', open);
+    modal.setAttribute('aria-hidden', String(!open));
+  };
+  $('#savedOpen').addEventListener('click', () => openModal(true));
+  $('#savedClose').addEventListener('click', () => openModal(false));
+  modal.addEventListener('click', (e) => { if (e.target === modal) openModal(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openModal(false); });
 
-  if (closeBookmarkBtn && bookmarkModal) {
-    closeBookmarkBtn.addEventListener('click', () => {
-      bookmarkModal.classList.remove('active');
-    });
-  }
+  const menuBtn = $('#menuBtn');
+  const setMenu = (open) => {
+    $('#nav').classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.innerHTML = `<i class="fa-solid fa-${open ? 'xmark' : 'bars'}"></i>`;
+  };
+  menuBtn.addEventListener('click', () => setMenu(!$('#nav').classList.contains('open')));
+  $$('#nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-  // Newsletter
-  const magForm = document.getElementById('magNewsletterForm');
-  const magFeedback = document.getElementById('magFeedback');
-  if (magForm) {
-    magForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('magEmail').value;
-      magFeedback.innerHTML = `☕ Wunderbar! You're on the list. The first Morning Espresso issue arrives Thursday at <strong>${email}</strong>.`;
-      magForm.reset();
-    });
-  }
+  $('#creditsOpen').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('#credits').hidden = !$('#credits').hidden;
+  });
+
+  $('#newsForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = $('#newsEmail').value.trim();
+    const msg = $('#newsMsg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      msg.textContent = 'Elektron pochta manzili notoʻgʻri. Masalan: ism@gmail.com';
+      msg.className = 'form-msg error';
+      return;
+    }
+    msg.textContent = 'Rahmat! Birinchi xat payshanba kuni keladi.';
+    msg.className = 'form-msg ok';
+    e.target.reset();
+  });
 });
